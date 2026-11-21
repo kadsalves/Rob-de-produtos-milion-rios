@@ -9,7 +9,12 @@ test('Chromium: login, dashboard, cinco copies, clipboard, histórico e logout',
   })
   t.after(() => browser.close())
   const base = process.env.TEST_WEB_URL || 'http://localhost:5173'
-  const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] })
+  const context = await browser.newContext({
+    viewport: { width: 393, height: 852 },
+    isMobile: true,
+    hasTouch: true,
+    permissions: ['clipboard-read', 'clipboard-write']
+  })
   const page = await context.newPage()
   await page.goto(base + '/dashboard')
   await page.waitForURL('**/login')
@@ -20,6 +25,7 @@ test('Chromium: login, dashboard, cinco copies, clipboard, histórico e logout',
   const offers = page.getByRole('button', { name: 'Usar Este' })
   await offers.first().waitFor()
   assert.equal(await offers.count(), 12)
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 393)
   await offers.first().click()
   const modal = page.getByRole('dialog')
   await modal.waitFor()
@@ -30,6 +36,13 @@ test('Chromium: login, dashboard, cinco copies, clipboard, histórico e logout',
   await modal.getByText('Copy e link copiados.').waitFor()
   const clipboard = await page.evaluate(() => navigator.clipboard.readText())
   assert.equal(clipboard, text + '\n\n' + await modal.getByRole('link').getAttribute('href'))
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true })
+  })
+  await modal.getByRole('button', { name: 'Copiar', exact: true }).click()
+  const manual = modal.getByRole('textbox', { name: 'Texto e link para copiar' })
+  await manual.waitFor()
+  assert.equal(await manual.inputValue(), clipboard)
   await modal.getByRole('button', { name: 'Simular envio' }).click()
   await modal.getByText('Envio simulado e registrado no histórico.').waitFor()
   await modal.getByRole('button', { name: 'Fechar prévia' }).click()

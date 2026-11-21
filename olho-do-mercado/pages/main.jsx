@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Shell } from '../components/Shell.jsx'
-import { api } from '../components/api.js'
+import { api, mobilePreview } from '../components/api.js'
 import { Dashboard } from './Dashboard.jsx'
 import { Analytics } from './Analytics.jsx'
 import { Login } from './Login.jsx'
@@ -47,4 +47,5 @@ function App() {
   </Shell>
 }
 
-createRoot(document.getElementById('root')).render(<BrowserRouter><App /></BrowserRouter>)
+const AppRouter = mobilePreview ? HashRouter : BrowserRouter
+createRoot(document.getElementById('root')).render(<AppRouter><App /></AppRouter>)

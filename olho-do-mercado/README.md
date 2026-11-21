@@ -45,3 +45,9 @@ O Express pode servir o build React junto com a API, mantendo dashboard e autent
 Para hospedar o frontend na Vercel e o Express no Render ou Railway, publique `dist/` e encaminhe `/api/*` ao Express antes do fallback das rotas React para `index.html`. Use o endereço da Vercel em `PUBLIC_URL` para os links de rastreamento. Aplique a configuração do domínio e do proxy em cada ambiente.
 
 Consulte [BUSINESS.md](BUSINESS.md) para planos e projeções comerciais.
+
+## Prévia para celular
+
+A [prévia privada do painel](https://olho-do-mercado-painel.convivialstingray32.chatgpt.site/) abre no navegador sem terminal. Depois de acessar com a conta do ChatGPT, toque em **Entrar na demonstração**, **Usar Este**, escolha um dos cinco textos e toque em **Copiar**. Em **Análises**, veja os envios simulados nesse navegador.
+
+Para reproduzir os arquivos da prévia, execute `npm run build:mobile`. A saída fica em `dist-mobile/`. Essa versão usa o mesmo frontend React e dados simulados no navegador. O login de demonstração e o histórico local não substituem o JWT e o PostgreSQL do backend Express. O link de exemplo abre a busca da Shopee. Os testes do backend e do login real de desenvolvimento usam `npm run dev`.

@@ -1,4 +1,9 @@
+import { demoApi } from './demoApi.js'
+
+export const mobilePreview = import.meta.env.MODE === 'mobile'
+
 export async function api(path, { body, ...options } = {}) {
+  if (mobilePreview) return demoApi(path, { body, ...options })
   const response = await fetch('/api' + path, {
     ...options,
     ...(body !== undefined ? {

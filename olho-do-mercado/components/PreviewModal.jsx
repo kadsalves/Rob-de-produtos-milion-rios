@@ -9,6 +9,7 @@ export function PreviewModal({ data, offerId, onClose }) {
   const [channel, setChannel] = useState('telegram')
   const [feedback, setFeedback] = useState('')
   const [sending, setSending] = useState(false)
+  const [manualCopy, setManualCopy] = useState('')
   const copy = data.copies[index]
 
   useEffect(() => {
@@ -19,6 +20,7 @@ export function PreviewModal({ data, offerId, onClose }) {
 
   function selectTab(next) {
     setIndex(next)
+    setManualCopy('')
     setFeedback('')
   }
 
@@ -36,11 +38,14 @@ export function PreviewModal({ data, offerId, onClose }) {
   }
 
   async function copyPost() {
+    const text = copy.copy_text + '\n\n' + data.tracking_link
     try {
-      await navigator.clipboard.writeText(copy.copy_text + '\n\n' + data.tracking_link)
+      await navigator.clipboard.writeText(text)
+      setManualCopy('')
       setFeedback('Copy e link copiados.')
     } catch {
-      setFeedback('Não foi possível copiar automaticamente. Selecione o texto para copiar.')
+      setManualCopy(text)
+      setFeedback('Toque e segure no campo abaixo para copiar o texto e o link.')
     }
   }
 
@@ -72,7 +77,7 @@ export function PreviewModal({ data, offerId, onClose }) {
       <div className="post-preview">
         <ProductImage image={data.image_url} icon={data.icon} title={data.offer_title} />
         <div><p className="eyebrow">Prévia do post</p><p>{copy.copy_text}</p>
-          <a href={data.tracking_link} target="_blank" rel="noreferrer">Abrir link rastreado</a>
+          <a href={data.tracking_link} target="_blank" rel="noreferrer">{data.demo_link ? 'Abrir busca de exemplo' : 'Abrir link rastreado'}</a>
         </div>
       </div>
     </div>
@@ -85,5 +90,9 @@ export function PreviewModal({ data, offerId, onClose }) {
       <button className="secondary" disabled={sending} onClick={dispatch}>{sending ? 'Registrando…' : 'Simular envio'}</button>
     </div>
     <p className="feedback" role="status">{feedback}</p>
+    {manualCopy && <label className="manual-copy">
+      Texto e link para copiar
+      <textarea readOnly rows={5} value={manualCopy} onFocus={event => event.currentTarget.select()} />
+    </label>}
   </dialog>
 }

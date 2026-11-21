@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Brand } from '../components/Shell.jsx'
-import { api } from '../components/api.js'
+import { api, mobilePreview } from '../components/api.js'
 
 export function Login({ onLogin }) {
   const [error, setError] = useState('')
@@ -20,15 +20,20 @@ export function Login({ onLogin }) {
     }
   }
 
+  const buttonLabel = mobilePreview ? 'Entrar na demonstração' : 'Entrar'
+
   return <main className="login">
     <section className="login-card">
       <Brand />
-      <h1>Acesse sua conta</h1>
+      <h1>{mobilePreview ? 'Experimente o painel' : 'Acesse sua conta'}</h1>
+      {mobilePreview && <p className="login-note">Ofertas e envios de teste. O histórico fica neste navegador.</p>}
       <form onSubmit={submit}>
-        <label>E-mail<input type="email" name="email" required autoComplete="username" /></label>
-        <label>Senha<input type="password" name="password" required autoComplete="current-password" /></label>
+        {!mobilePreview && <>
+          <label>E-mail<input type="email" name="email" required autoComplete="username" /></label>
+          <label>Senha<input type="password" name="password" required autoComplete="current-password" /></label>
+        </>}
         {error && <p role="alert">{error}</p>}
-        <button className="primary" disabled={busy}>{busy ? 'Entrando…' : 'Entrar'}</button>
+        <button className="primary" disabled={busy}>{busy ? 'Entrando…' : buttonLabel}</button>
       </form>
     </section>
   </main>
